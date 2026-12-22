@@ -8,7 +8,9 @@ This helper does not install or reconfigure MySQL and never drops databases.
 from __future__ import annotations
 
 import getpass
+import os
 import secrets
+import subprocess
 import sys
 from pathlib import Path
 
@@ -120,6 +122,17 @@ def main() -> int:
             print("Have an administrator inspect it and take a verified backup first.")
             return 3
 
+        cursor.execute(
+            "SELECT COUNT(*) FROM mysql.user WHERE user = %s AND host = 'localhost'",
+            (APP_USERNAME,),
+        )
+        if cursor.fetchone()[0]:
+            print(
+                f"The MySQL account '{APP_USERNAME}'@'localhost' already exists. "
+                "Setup stopped before making changes to avoid altering an existing account."
+            )
+            return 3
+
         print(f"\nConnected to MySQL {server_version} at {host}:{port}.")
         print(f"A new database named '{DATABASE_NAME}' will be created.")
         confirmation = input("Type CREATE RETAIL POS DATABASE to continue: ").strip()
@@ -152,10 +165,32 @@ def main() -> int:
         )
         ENV_FILE.write_text(env_content, encoding="utf-8")
 
+        # Restrict the generated credentials file to the current Windows user,
+        # SYSTEM and local Administrators. Never print the generated password.
+        windows_user = os.environ.get("USERNAME")
+        permissions_secured = False
+        if windows_user:
+            try:
+                subprocess.run(
+                    [
+                        "icacls", str(ENV_FILE), "/inheritance:r", "/grant:r",
+                        f"{windows_user}:(R,W)", "SYSTEM:(F)", "Administrators:(F)",
+                    ],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+                permissions_secured = True
+            except (OSError, subprocess.CalledProcessError):
+                permissions_secured = False
+
         print(f"\nCreated database '{DATABASE_NAME}' and its initial tables.")
         print(f"Created restricted application account '{APP_USERNAME}'@'localhost'.")
         print(f"Created settings file: {ENV_FILE}")
-        print("Protect .env with Windows file permissions; it contains the app database password.")
+        if permissions_secured:
+            print("Restricted .env file permissions to the current Windows user, SYSTEM and Administrators.")
+        else:
+            print("WARNING: Could not restrict .env file permissions automatically. Ask IT to secure this file.")
         print("Other databases and MySQL service settings were not modified.")
         return 0
 
