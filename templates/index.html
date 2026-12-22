@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101828">
+  <title>Retail POS | Store Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Retail POS home">
+        <span class="brand-mark">R</span><span>retail<span class="brand-light">flow</span></span>
+      </a>
+      <div class="store-switch"><span class="store-avatar">MS</span><span><b>My Store</b><small>Retail workspace</small></span><span class="chevron">⌄</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-view="pos"><span>▣</span> Point of sale <kbd>F2</kbd></button>
+        <button class="nav-item" data-view="sales"><span>↗</span> Sales</button>
+        <button class="nav-item" data-view="products"><span>◫</span> Products</button>
+        <button class="nav-item" data-view="inventory"><span>▤</span> Inventory</button>
+        <p class="nav-label nav-spaced">MANAGEMENT</p>
+        <button class="nav-item" data-view="staff"><span>♙</span> Staff</button>
+        <button class="nav-item" data-view="customers"><span>♧</span> Customers</button>
+        <button class="nav-item" data-view="suppliers"><span>⇄</span> Suppliers</button>
+        <button class="nav-item" data-view="reports"><span>▥</span> Reports</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card"><span class="help-icon">?</span><b>Need a hand?</b><small>Visit the help centre</small></div><div class="profile"><span class="profile-avatar">AD</span><span><b>Alex Morgan</b><small>Administrator</small></span><button aria-label="Profile menu">•••</button></div></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button><div class="breadcrumbs">Workspace <span>/</span> <b id="crumb">Overview</b></div><div class="top-actions"><span class="status-dot"></span><span class="open-label">Store is open</span><button class="icon-button" aria-label="Notifications">♧<i></i></button><span class="top-avatar">AD</span></div></header>
+      <section class="page-content" id="pageContent">
+        <div class="welcome-row"><div><p class="eyebrow">MONDAY, 22 DECEMBER 2026</p><h1>Good morning, Alex <span>✦</span></h1><p class="subheading">Here's what's happening with your store today.</p></div><button class="primary-button" data-go="pos">＋ New sale</button></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>Total sales</span><span class="metric-icon violet">↗</span></div><strong>$8,459.00</strong><small class="positive">↑ 12.8% <span>vs. last week</span></small><div class="sparkline purple"></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Transactions</span><span class="metric-icon blue">▤</span></div><strong>248</strong><small class="positive">↑ 8.2% <span>vs. last week</span></small><div class="sparkline blue-line"></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Average order</span><span class="metric-icon orange">◎</span></div><strong>$34.11</strong><small class="positive">↑ 3.4% <span>vs. last week</span></small><div class="sparkline orange-line"></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Low stock items</span><span class="metric-icon red">⚑</span></div><strong>12</strong><small class="negative">Needs attention <span>· View inventory</span></small><div class="sparkline red-line"></div></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel sales-panel"><div class="panel-heading"><div><h2>Sales overview</h2><p>Track your store performance</p></div><select aria-label="Sales period"><option>This week</option><option>This month</option><option>This year</option></select></div><div class="chart-summary"><strong>$8,459.00</strong><span class="positive">↑ 12.8%</span><small> compared to previous period</small></div><div class="chart" aria-label="Illustrative sales chart"><div class="chart-y"><span>$3k</span><span>$2k</span><span>$1k</span><span>$0</span></div><div class="chart-main"><div class="grid-lines"><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 680 190" preserveAspectRatio="none" role="img" aria-label="Sales trend rising through the week"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7667e8" stop-opacity=".22"/><stop offset="1" stop-color="#7667e8" stop-opacity="0"/></linearGradient></defs><path d="M0 145 C45 130 55 145 95 118 S155 130 190 96 S245 110 285 82 S345 105 380 70 S440 88 475 53 S535 80 570 40 S635 54 680 18 L680 190 L0 190Z" fill="url(#area)"/><path d="M0 145 C45 130 55 145 95 118 S155 130 190 96 S245 110 285 82 S345 105 380 70 S440 88 475 53 S535 80 570 40 S635 54 680 18" fill="none" stroke="#7667e8" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="chart-x"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></div></section>
+          <section class="panel stock-panel"><div class="panel-heading"><div><h2>Stock alerts</h2><p>Products running low</p></div><button class="text-button" data-go="inventory">View all →</button></div><div class="stock-list"><div class="stock-row"><span class="product-thumb peach">☕</span><span class="stock-info"><b>Classic Coffee Beans</b><small>SKU-1048</small></span><span class="stock-count low">3 left</span></div><div class="stock-row"><span class="product-thumb mint">◉</span><span class="stock-info"><b>Organic Green Tea</b><small>SKU-2091</small></span><span class="stock-count low">5 left</span></div><div class="stock-row"><span class="product-thumb lilac">▧</span><span class="stock-info"><b>Reusable Water Bottle</b><small>SKU-3012</small></span><span class="stock-count warning">8 left</span></div><div class="stock-row"><span class="product-thumb sand">✿</span><span class="stock-info"><b>Natural Hand Soap</b><small>SKU-4025</small></span><span class="stock-count warning">9 left</span></div></div></section>
+        </div>
+        <section class="panel transactions-panel"><div class="panel-heading"><div><h2>Recent transactions</h2><p>Your latest store activity</p></div><button class="text-button" data-go="sales">View all transactions →</button></div><div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>PAYMENT</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody><tr><td><b>#ORD-10842</b></td><td>Olivia Parker</td><td>Today, 10:42 am</td><td><span class="payment-tag">▰ Card</span></td><td><b>$86.50</b></td><td><span class="pill completed">Completed</span></td></tr><tr><td><b>#ORD-10841</b></td><td>Noah Williams</td><td>Today, 10:18 am</td><td><span class="payment-tag">＄ Cash</span></td><td><b>$42.00</b></td><td><span class="pill completed">Completed</span></td></tr><tr><td><b>#ORD-10840</b></td><td>Emma Thompson</td><td>Today, 9:56 am</td><td><span class="payment-tag">▰ Card</span></td><td><b>$124.90</b></td><td><span class="pill pending">Refund pending</span></td></tr></tbody></table></div></section>
+        <footer>© 2026 RetailFlow <span>Built for better retail.</span></footer>
+      </section>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
